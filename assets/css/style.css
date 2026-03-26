@@ -1,0 +1,141 @@
+/* ========================
+   FOND GENERAL
+======================== */
+body {
+    background: linear-gradient(135deg, #ffe6f0, #f9f9ff);
+    min-height: 100vh;
+}
+
+/* ========================
+   CARTES
+======================== */
+
+.icons{
+    width: 50px;
+}
+
+.card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(255, 105, 180, 0.15);
+    background: white;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* ========================
+   TITRES
+======================== */
+.card h4 {
+    color: #e91e63;
+    font-weight: 700;
+}
+
+h1, h2, h3 {
+    color: #c2185b;
+}
+
+/* ========================
+   LABELS
+======================== */
+.form-label {
+    color: #c2185b;
+    font-weight: 600;
+}
+
+/* ========================
+   INPUTS
+======================== */
+.form-control {
+    border-radius: 12px;
+    border: 1px solid #f8bbd0;
+    padding: 10px;
+}
+
+/* Focus */
+.form-control:focus {
+    border-color: #e91e63;
+    box-shadow: 0 0 6px rgba(233, 30, 99, 0.3);
+}
+
+/* ========================
+   BOUTON PRINCIPAL (ENVOYER)
+======================== */
+.btn-primary {
+    background: linear-gradient(45deg, #ff4da6, #ff80bf);
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 12px;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(45deg, #e60073, #ff4da6);
+    transform: scale(1.03);
+}
+
+/* ========================
+   BOUTONS VOIR ET SUPPRIMER
+======================== */
+.btn-voir,
+.btn-supprimer {
+    width: 100% !important;
+    padding: 10px!important;
+    border-radius: 12px!important;
+    font-weight: 600;
+    margin-bottom: 10px!important;
+    border: none!important;
+    transition: 0.3s!important;
+}
+
+/* Voir rose */
+.btn-voir {
+    background: linear-gradient(45deg, #ff4da6, #ff80bf)!important;
+    color: white!important;
+}
+
+.btn-voir:hover {
+    background: linear-gradient(45deg, #e60073, #ff4da6)!important;
+    transform: scale(1.02)!important;
+}
+
+/* Supprimer violet pastel */
+.btn-supprimer {
+    background: linear-gradient(45deg, #c8a2ff, #e0c3fc)!important;
+    color: #4b0082!important;
+}
+
+.btn-supprimer:hover {
+    background: linear-gradient(45deg, #b388ff, #d1a3ff)!important;
+    transform: scale(1.02)!important;
+}
+
+/* ========================
+   INPUT FILE
+======================== */
+input[type="file"] {
+    border-radius: 10px;
+}
+
+/* ========================
+   ANIMATION
+======================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================
+   RESPONSIVE
+======================== */
+@media (max-width: 768px) {
+    .card {
+        margin: 20px;
+    }
+}
