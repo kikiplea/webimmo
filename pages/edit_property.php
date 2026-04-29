@@ -1,5 +1,5 @@
 <?php session_start();
-include_once "../functions/properties.php" ?>
+require_once "../functions/properties.php" ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -16,16 +16,22 @@ include_once "../functions/properties.php" ?>
     <title>Bien immobilier</title>
 </head>
 <body class="bg-light">
+    <?php
+require_once "../partials/header.php";
+?>
 
 <?php
 if( isset($_SESSION["user_id"]) && $_SESSION["user_id"] !== "") :
 
     if(isset($_GET["id"]) && $_GET["id"] !== "" ): 
-        $id = $_GET["id"];
-        //$property = get_one_property_by_id($id);
-        include_once "../partials/form_edit_property.php"
+        $id = (int) $_GET["id"];
+        $property = get_one_property_by_id($id);
+        if (!$property) {
+            header("Location: /webimmo/pages/dashboard.php");
+            exit;
+        }
+        require_once "../partials/form_edit_property.php"
 ?>
-
 
 
 

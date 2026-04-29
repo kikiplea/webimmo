@@ -3,11 +3,12 @@
 
 function getPDO() { 
     try{
-        $db =  new PDO('mysql:host=localhost;dbname=webimmo', "root", "");
+        $db =  new PDO('mysql:host=localhost;dbname=webimmo;charset=utf8mb4', "root", "");
+        $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
         return $db;
     }
     catch(PDOException $err){
-        var_dump($err);
         throw $err;
 
     }

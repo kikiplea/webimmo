@@ -15,13 +15,21 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
             "mdp"=>$_POST['mdp']
             ];
 
-        connexion($u);    
+        if (connexion($u)) {
+            header("Location: /webimmo/pages/dashboard.php");
+            exit;
+        }
+
+        header("Location: /webimmo/pages/connexion.php");
+        exit;
     }
     else{
        header("Location: /webimmo/"); 
+       exit;
     }
 
 }
 else{
     header("Location: /webimmo/");
+    exit;
 }

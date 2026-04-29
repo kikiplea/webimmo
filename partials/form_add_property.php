@@ -1,6 +1,6 @@
 
 <form method="POST" enctype="multipart/form-data" action="../traitements/traitement_add_property.php" class="card p-4 shadow-sm">
-
+      
     <input type="hidden" value="<?php echo $_SESSION["user_id"]; ?>"/>
 
     <h4 class="mb-4 text-center">Ajouter un bien</h4>
@@ -11,14 +11,29 @@
     </div>
 
     <div class="row">
+
+<div class="col-md-6 mb-3">
+            <label for="typology" class="form-label">Type:</label>
+            <select name="typology" id="typology" class="form-select" required>
+                <option value="Location">Location</option>
+                <option value="Vente">Vente</option>
+            </select>
+
+        </div>
+
+
+        <div class="col-md-6 mb-3">
+            <label for="price" class="form-label">prix</label>
+            <input type="number" name="price" id="price" class="form-control" min="0" step="0.01" required>
+        </div>
         <div class="col-md-6 mb-3">
             <label for="nbr_room" class="form-label">Nombre de pièce</label>
-            <input type="number" name="nbr_room" id="nbr_room" class="form-control" required>
+            <input type="number" name="nbr_room" id="nbr_room" class="form-control" min="1" max="100" required>
         </div>
 
         <div class="col-md-6 mb-3">
             <label for="surface" class="form-label">Surface</label>
-            <input type="number" name="surface" id="surface" class="form-control" required>
+            <input type="number" name="surface" id="surface" class="form-control" min="1" required>
         </div>
     </div>
 

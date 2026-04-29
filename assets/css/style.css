@@ -1,125 +1,462 @@
-/* ========================
-   FOND GENERAL
-======================== */
+:root {
+    --bg-start: #e5ddda;
+    --bg-end: #d9d2ce;
+    --surface: rgba(244, 240, 237, 0.82);
+    --surface-strong: #f7f3f1;
+    --border-soft: rgba(118, 131, 109, 0.18);
+    --shadow-soft: 0 18px 45px rgba(97, 108, 96, 0.12);
+    --shadow-hover: 0 24px 55px rgba(97, 108, 96, 0.18);
+    --primary: #76836d;
+    --primary-dark: #5f695e;
+    --primary-light: #b79a97;
+    --secondary: #9b8680;
+    --secondary-dark: #8a7671;
+    --accent-soft: #d8cdc8;
+    --text-main: #4c4f4a;
+    --text-soft: #7f726d;
+}
+
 body {
-    background: linear-gradient(135deg, #ffe6f0, #f9f9ff);
+    background:
+        radial-gradient(circle at top left, rgba(118, 131, 109, 0.16), transparent 26%),
+        radial-gradient(circle at top right, rgba(183, 154, 151, 0.18), transparent 24%),
+        linear-gradient(135deg, var(--bg-start), var(--bg-end));
+    color: var(--text-main);
     min-height: 100vh;
 }
 
-/* ========================
-   CARTES
-======================== */
-
-.icons{
+.icons {
     width: 50px;
 }
 
-.card {
-    border: none;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px rgba(255, 105, 180, 0.15);
-    background: white;
-    animation: fadeIn 0.5s ease-in-out;
+.brand-logo {
+    width: 32px !important;
+    height: 32px !important;
+    max-width: 32px !important;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(97, 108, 96, 0.16);
 }
 
-/* ========================
-   TITRES
-======================== */
-.card h4 {
-    color: #e91e63;
+.brand-title {
+    color: var(--text-main);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.navbar {
+    padding-bottom: 0.45rem;
+    padding-top: 0.45rem;
+}
+
+.navbar-nav .nav-link {
+    color: var(--text-main);
+    font-weight: 700;
+    margin: 0 0.2rem;
+    padding: 0.75rem 0.9rem;
+}
+
+.page-shell {
+    padding-bottom: 3rem;
+    padding-top: 2.5rem;
+}
+
+.home-hero {
+    min-height: 420px;
+}
+
+.home-highlight-card,
+.feature-card {
+    background: rgba(247, 243, 241, 0.88);
+    border: 1px solid rgba(118, 131, 109, 0.14);
+    border-radius: 24px;
+    box-shadow: var(--shadow-soft);
+    height: 100%;
+}
+
+.home-highlight-card {
+    padding: 1.5rem;
+}
+
+.home-highlight-label {
+    color: var(--primary);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.home-highlight-text {
+    color: var(--text-soft);
+    line-height: 1.7;
+    margin-bottom: 0;
+    margin-top: 1rem;
+}
+
+.feature-card {
+    padding: 1.5rem;
+}
+
+.feature-title {
+    color: var(--text-main);
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.85rem;
+}
+
+.feature-text {
+    color: var(--text-soft);
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.hero-panel,
+.auth-card,
+.dashboard-shell,
+.empty-state {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 28px;
+    box-shadow: var(--shadow-soft);
+}
+
+.hero-panel {
+    overflow: hidden;
+    padding: 2.5rem;
+    position: relative;
+}
+
+.hero-panel::before {
+    background: linear-gradient(135deg, rgba(118, 131, 109, 0.18), rgba(183, 154, 151, 0.22));
+    border-radius: 999px;
+    content: "";
+    height: 220px;
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 220px;
+}
+
+.hero-eyebrow {
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    color: var(--text-main);
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin-bottom: 0.75rem;
+}
+
+.hero-text {
+    color: var(--text-soft);
+    font-size: 1.02rem;
+    line-height: 1.7;
+    margin-bottom: 0;
+    max-width: 640px;
+}
+
+.stats-chip {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(118, 131, 109, 0.16);
+    border-radius: 20px;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 150px;
+    padding: 1rem 1.15rem;
+}
+
+.stats-chip strong {
+    color: var(--text-main);
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.stats-chip span {
+    color: var(--text-soft);
+    font-size: 0.82rem;
     font-weight: 700;
 }
 
-h1, h2, h3 {
-    color: #c2185b;
+.section-title {
+    color: var(--text-main);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
 }
 
-/* ========================
-   LABELS
-======================== */
-.form-label {
-    color: #c2185b;
-    font-weight: 600;
+.section-subtitle {
+    color: var(--text-soft);
+    margin-bottom: 0;
 }
 
-/* ========================
-   INPUTS
-======================== */
-.form-control {
-    border-radius: 12px;
-    border: 1px solid #f8bbd0;
-    padding: 10px;
+.property-card {
+    background: var(--surface-strong);
+    border: 1px solid rgba(118, 131, 109, 0.12);
+    border-radius: 24px;
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
-/* Focus */
-.form-control:focus {
-    border-color: #e91e63;
-    box-shadow: 0 0 6px rgba(233, 30, 99, 0.3);
+.property-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-6px);
 }
 
-/* ========================
-   BOUTON PRINCIPAL (ENVOYER)
-======================== */
-.btn-primary {
-    background: linear-gradient(45deg, #ff4da6, #ff80bf);
+.property-card .card-img-top {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.property-card .card-body {
+    padding: 1.35rem;
+}
+
+.property-card .card-title {
+    color: var(--text-main);
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 0.65rem;
+}
+
+.property-card .card-text {
+    color: var(--text-soft);
+    line-height: 1.65;
+}
+
+.property-card .list-group-item {
+    border-color: rgba(118, 131, 109, 0.12);
+    color: var(--text-soft);
+    padding: 0.9rem 1.35rem;
+}
+
+.property-card .list-group-item strong {
+    color: var(--text-main);
+}
+
+.property-card .btn {
+    border-radius: 14px;
+}
+
+.property-actions {
+    align-content: start;
+    display: grid;
+    flex: 0 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.property-actions .btn,
+.property-actions-form {
+    margin: 0;
+}
+
+.property-actions .btn,
+.property-actions-form .btn {
+    min-height: 58px;
+    width: 100%;
+    text-align: center;
+}
+
+.property-actions-form {
+    display: flex;
+    grid-column: 1 / -1;
+}
+
+.card,
+.auth-card {
     border: none;
-    border-radius: 12px;
-    font-weight: 600;
-    padding: 12px;
-    transition: 0.3s;
+    border-radius: 24px;
+    box-shadow: var(--shadow-soft);
+    background: var(--surface-strong);
+    animation: fadeIn 0.5s ease-in-out;
 }
 
-.btn-primary:hover {
-    background: linear-gradient(45deg, #e60073, #ff4da6);
-    transform: scale(1.03);
+.auth-card {
+    padding: 2rem;
 }
 
-/* ========================
-   BOUTONS VOIR ET SUPPRIMER
-======================== */
-.btn-voir,
-.btn-supprimer {
-    width: 100% !important;
-    padding: 10px!important;
-    border-radius: 12px!important;
-    font-weight: 600;
-    margin-bottom: 10px!important;
-    border: none!important;
-    transition: 0.3s!important;
+.auth-title {
+    color: var(--text-main);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
 }
 
-/* Voir rose */
-.btn-voir {
-    background: linear-gradient(45deg, #ff4da6, #ff80bf)!important;
-    color: white!important;
+.auth-subtitle {
+    color: var(--text-soft);
+    margin-bottom: 1.75rem;
 }
 
-.btn-voir:hover {
-    background: linear-gradient(45deg, #e60073, #ff4da6)!important;
-    transform: scale(1.02)!important;
+.dashboard-shell {
+    margin-top: 2rem;
+    padding: 2rem;
 }
 
-/* Supprimer violet pastel */
-.btn-supprimer {
-    background: linear-gradient(45deg, #c8a2ff, #e0c3fc)!important;
-    color: #4b0082!important;
+.dashboard-title {
+    color: var(--text-main);
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
 }
 
-.btn-supprimer:hover {
-    background: linear-gradient(45deg, #b388ff, #d1a3ff)!important;
-    transform: scale(1.02)!important;
+.dashboard-text {
+    color: var(--text-soft);
+    margin-bottom: 0;
 }
 
-/* ========================
-   INPUT FILE
-======================== */
+.dashboard-welcome {
+    background: linear-gradient(135deg, rgba(118, 131, 109, 0.12), rgba(183, 154, 151, 0.16));
+    border: 1px solid rgba(118, 131, 109, 0.14);
+    border-radius: 22px;
+    margin-top: 1.5rem;
+    padding: 1.35rem 1.5rem;
+}
+
+.dashboard-welcome-label {
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+}
+
+.dashboard-welcome-name {
+    color: var(--text-main);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+}
+
+.dashboard-welcome-text {
+    color: var(--text-soft);
+    margin-bottom: 0;
+}
+
+.empty-state {
+    margin: 3rem auto;
+    max-width: 680px;
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.empty-state h2,
+.card h4,
+h1,
+h2,
+h3 {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.form-label {
+    color: var(--text-main);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.form-control {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(118, 131, 109, 0.22);
+    border-radius: 16px;
+    min-height: 52px;
+    padding: 0.85rem 1rem;
+}
+
+.form-control:focus {
+    background: #fff;
+    border-color: rgba(118, 131, 109, 0.45);
+    box-shadow: 0 0 0 0.3rem rgba(118, 131, 109, 0.12);
+}
+
+.btn {
+    border-radius: 14px;
+    font-weight: 700;
+    padding: 0.85rem 1.2rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--secondary), var(--primary-light));
+    border: none;
+    box-shadow: 0 12px 26px rgba(155, 134, 128, 0.24);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: linear-gradient(135deg, var(--secondary-dark), #ab8f8d);
+    border: none;
+}
+
+.btn-outline-primary {
+    border-color: rgba(118, 131, 109, 0.34);
+    color: var(--primary);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background: rgba(118, 131, 109, 0.08);
+    border-color: rgba(118, 131, 109, 0.42);
+    color: var(--primary-dark);
+}
+
+.btn-outline-secondary {
+    background: transparent;
+    border-color: rgba(118, 131, 109, 0.24);
+    color: var(--text-main);
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+    background: rgba(118, 131, 109, 0.08);
+    border-color: rgba(118, 131, 109, 0.34);
+    color: var(--primary-dark);
+}
+
+.btn-property-edit {
+    background: rgba(118, 131, 109, 0.12);
+    border: 1px solid rgba(118, 131, 109, 0.28);
+    color: var(--primary-dark);
+}
+
+.btn-property-edit:hover,
+.btn-property-edit:focus {
+    background: rgba(118, 131, 109, 0.2);
+    border-color: rgba(118, 131, 109, 0.38);
+    color: var(--primary-dark);
+}
+
+.btn-property-delete {
+    background: rgba(155, 134, 128, 0.16);
+    border: 1px solid rgba(155, 134, 128, 0.32);
+    color: #725751;
+}
+
+.btn-property-delete:hover,
+.btn-property-delete:focus {
+    background: rgba(155, 134, 128, 0.24);
+    border-color: rgba(155, 134, 128, 0.42);
+    color: #5d4642;
+}
+
 input[type="file"] {
     border-radius: 10px;
 }
 
-/* ========================
-   ANIMATION
-======================== */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -131,11 +468,26 @@ input[type="file"] {
     }
 }
 
-/* ========================
-   RESPONSIVE
-======================== */
+@media (max-width: 991px) {
+    .navbar .navbar-collapse {
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(118, 131, 109, 0.12);
+        border-radius: 22px;
+        margin-top: 1rem;
+        padding: 1rem;
+    }
+}
+
 @media (max-width: 768px) {
-    .card {
-        margin: 20px;
+    .page-shell {
+        padding-top: 1.5rem;
+    }
+
+    .hero-panel,
+    .auth-card,
+    .dashboard-shell,
+    .empty-state {
+        border-radius: 22px;
+        padding: 1.4rem;
     }
 }
